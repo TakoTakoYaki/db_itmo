@@ -1,0 +1,92 @@
+=== customer by email ===
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using customers_email_key on customers  (cost=0.28..8.29 rows=1 width=68) (actual time=0.071..0.072 rows=1 loops=1)
+   Index Cond: (email = 'ivanov@example.com'::text)
+   Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=85
+ Planning Time: 0.388 ms
+ Execution Time: 0.135 ms
+(7 rows)
+
+
+=== customer by name ILIKE ===
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on customers  (cost=0.00..26.81 rows=1 width=68) (actual time=3.830..7.456 rows=291 loops=1)
+   Filter: (name ~~* '%Иванов%'::text)
+   Rows Removed by Filter: 708
+   Buffers: shared hit=15
+ Planning:
+   Buffers: shared hit=76
+ Planning Time: 1.520 ms
+ Execution Time: 7.558 ms
+(8 rows)
+
+
+=== order with joins ===
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=21.58..59.38 rows=12 width=72) (actual time=0.402..0.407 rows=1 loops=1)
+   Buffers: shared hit=10
+   ->  Nested Loop  (cost=0.55..16.60 rows=1 width=36) (actual time=0.073..0.076 rows=1 loops=1)
+         Buffers: shared hit=6
+         ->  Index Scan using orders_3nf_pkey on orders o  (cost=0.28..8.29 rows=1 width=8) (actual time=0.056..0.057 rows=1 loops=1)
+               Index Cond: (order_id = 1)
+               Buffers: shared hit=3
+         ->  Index Scan using customers_pkey on customers c  (cost=0.28..8.29 rows=1 width=36) (actual time=0.012..0.013 rows=1 loops=1)
+               Index Cond: (customer_id = o.customer_id)
+               Buffers: shared hit=3
+   ->  Hash Join  (cost=21.03..42.65 rows=12 width=40) (actual time=0.326..0.328 rows=1 loops=1)
+         Hash Cond: (p.product_id = oi.product_id)
+         Buffers: shared hit=4
+         ->  Seq Scan on products p  (cost=0.00..19.20 rows=920 width=36) (actual time=0.006..0.007 rows=10 loops=1)
+               Buffers: shared hit=1
+         ->  Hash  (cost=20.88..20.88 rows=12 width=12) (actual time=0.267..0.267 rows=1 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=3
+               ->  Bitmap Heap Scan on order_items oi  (cost=4.37..20.88 rows=12 width=12) (actual time=0.250..0.251 rows=1 loops=1)
+                     Recheck Cond: (order_id = 1)
+                     Heap Blocks: exact=1
+                     Buffers: shared hit=3
+                     ->  Bitmap Index Scan on order_items_pkey  (cost=0.00..4.37 rows=12 width=0) (actual time=0.238..0.238 rows=1 loops=1)
+                           Index Cond: (order_id = 1)
+                           Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=276
+ Planning Time: 1.725 ms
+ Execution Time: 0.819 ms
+(29 rows)
+
+
+=== top-10 products ===
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=120.26..120.28 rows=10 width=40) (actual time=3.982..3.991 rows=10 loops=1)
+   Buffers: shared hit=21
+   ->  Sort  (cost=120.26..122.56 rows=920 width=40) (actual time=3.980..3.986 rows=10 loops=1)
+         Sort Key: (sum(oi.quantity)) DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=21
+         ->  HashAggregate  (cost=91.18..100.38 rows=920 width=40) (actual time=3.404..3.421 rows=10 loops=1)
+               Group Key: p.name
+               Batches: 1  Memory Usage: 49kB
+               Buffers: shared hit=18
+               ->  Hash Join  (cost=30.70..78.85 rows=2465 width=36) (actual time=0.069..1.552 rows=2586 loops=1)
+                     Hash Cond: (oi.product_id = p.product_id)
+                     Buffers: shared hit=18
+                     ->  Seq Scan on order_items oi  (cost=0.00..41.65 rows=2465 width=8) (actual time=0.014..0.488 rows=2586 loops=1)
+                           Buffers: shared hit=17
+                     ->  Hash  (cost=19.20..19.20 rows=920 width=36) (actual time=0.029..0.030 rows=10 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on products p  (cost=0.00..19.20 rows=920 width=36) (actual time=0.008..0.011 rows=10 loops=1)
+                                 Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=213 read=1
+ Planning Time: 1.823 ms
+ Execution Time: 4.173 ms
+(24 rows)
+
+

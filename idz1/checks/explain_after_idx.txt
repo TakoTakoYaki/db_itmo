@@ -1,0 +1,79 @@
+=== customer by email (index) ===
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_customers_email on customers  (cost=0.28..8.29 rows=1 width=68) (actual time=0.053..0.054 rows=1 loops=1)
+   Index Cond: (email = 'ivanov@example.com'::text)
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=125 read=2
+ Planning Time: 0.808 ms
+ Execution Time: 0.100 ms
+(7 rows)
+
+
+=== customer by name ILIKE without trgm ===
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on customers  (cost=21.78..25.79 rows=1 width=68) (actual time=0.391..0.849 rows=291 loops=1)
+   Recheck Cond: (name ~~* '%Иванов%'::text)
+   Heap Blocks: exact=15
+   Buffers: shared hit=24
+   ->  Bitmap Index Scan on idx_customers_name_trgm  (cost=0.00..21.78 rows=1 width=0) (actual time=0.368..0.368 rows=291 loops=1)
+         Index Cond: (name ~~* '%Иванов%'::text)
+         Buffers: shared hit=9
+ Planning:
+   Buffers: shared hit=130 read=4
+ Planning Time: 2.221 ms
+ Execution Time: 1.063 ms
+(11 rows)
+
+
+=== customer by name ILIKE with trgm ===
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Seq Scan on customers  (cost=0.00..27.49 rows=10 width=68) (actual time=0.018..5.987 rows=203 loops=1)
+   Filter: (name % 'Иванов'::text)
+   Rows Removed by Filter: 796
+   Buffers: shared hit=15
+ Planning:
+   Buffers: shared hit=130
+ Planning Time: 1.109 ms
+ Execution Time: 6.036 ms
+(8 rows)
+
+
+=== order with joins ===
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=22.25..60.05 rows=13 width=72) (actual time=0.109..0.112 rows=1 loops=1)
+   Buffers: shared hit=10
+   ->  Nested Loop  (cost=0.55..16.60 rows=1 width=36) (actual time=0.046..0.047 rows=1 loops=1)
+         Buffers: shared hit=6
+         ->  Index Scan using orders_3nf_pkey on orders o  (cost=0.28..8.29 rows=1 width=8) (actual time=0.028..0.029 rows=1 loops=1)
+               Index Cond: (order_id = 1)
+               Buffers: shared hit=3
+         ->  Index Scan using customers_pkey on customers c  (cost=0.28..8.29 rows=1 width=36) (actual time=0.014..0.014 rows=1 loops=1)
+               Index Cond: (customer_id = o.customer_id)
+               Buffers: shared hit=3
+   ->  Hash Join  (cost=21.70..43.32 rows=13 width=40) (actual time=0.061..0.063 rows=1 loops=1)
+         Hash Cond: (p.product_id = oi.product_id)
+         Buffers: shared hit=4
+         ->  Seq Scan on products p  (cost=0.00..19.20 rows=920 width=36) (actual time=0.006..0.007 rows=10 loops=1)
+               Buffers: shared hit=1
+         ->  Hash  (cost=21.53..21.53 rows=13 width=12) (actual time=0.027..0.027 rows=1 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=3
+               ->  Bitmap Heap Scan on order_items oi  (cost=4.38..21.53 rows=13 width=12) (actual time=0.020..0.021 rows=1 loops=1)
+                     Recheck Cond: (order_id = 1)
+                     Heap Blocks: exact=1
+                     Buffers: shared hit=3
+                     ->  Bitmap Index Scan on order_items_pkey  (cost=0.00..4.38 rows=13 width=0) (actual time=0.015..0.015 rows=1 loops=1)
+                           Index Cond: (order_id = 1)
+                           Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=323 read=2
+ Planning Time: 1.673 ms
+ Execution Time: 0.246 ms
+(29 rows)
+
+
