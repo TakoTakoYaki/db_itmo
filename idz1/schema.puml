@@ -1,0 +1,56 @@
+@startuml
+entity customers {
+  * customer_id : SERIAL
+  --
+  name : TEXT
+  email : TEXT
+  phone : TEXT
+}
+
+entity addresses {
+  * address_id : SERIAL
+  --
+  customer_id : FK
+  address : TEXT
+}
+
+entity categories {
+  * category_id : SERIAL
+  --
+  name : TEXT
+}
+
+entity products {
+  * product_id : SERIAL
+  --
+  name : TEXT
+  category_id : FK
+  price : NUMERIC
+  stock : INTEGER
+}
+
+entity orders {
+  * order_id : INTEGER
+  --
+  customer_id : FK
+  address_id : FK
+  order_date : DATE
+  status : TEXT
+  total_amount : NUMERIC
+}
+
+entity order_items {
+  * order_id : FK
+  * product_id : FK
+  --
+  quantity : INTEGER
+  price_at_order : NUMERIC
+}
+
+customers ||--o{ addresses
+customers ||--o{ orders
+addresses ||--o{ orders
+categories ||--o{ products
+orders ||--o{ order_items
+products ||--o{ order_items
+@enduml
