@@ -1,0 +1,17 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+    ports:
+      - "8123:8123"
+      - "9009:9000"
+    volumes:
+      - ./config/config.d:/etc/clickhouse-server/config.d
+      - ./config/users.d:/etc/clickhouse-server/users.d
+      - ./sql:/sql:ro
+      - chdata:/var/lib/clickhouse
+
+volumes:
+  chdata:
