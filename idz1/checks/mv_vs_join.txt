@@ -1,0 +1,69 @@
+=== normalized join report ===
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=323.29..324.64 rows=20 width=104) (actual time=3.639..3.645 rows=20 loops=1)
+   Buffers: shared hit=36
+   ->  Incremental Sort  (cost=323.29..497.18 rows=2586 width=104) (actual time=3.638..3.642 rows=20 loops=1)
+         Sort Key: (date_trunc('month'::text, (o.order_date)::timestamp with time zone)), (sum(((oi.quantity)::numeric * oi.price_at_order))) DESC
+         Presorted Key: (date_trunc('month'::text, (o.order_date)::timestamp with time zone))
+         Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+         Buffers: shared hit=36
+         ->  GroupAggregate  (cost=322.60..413.11 rows=2586 width=104) (actual time=3.463..3.598 rows=21 loops=1)
+               Group Key: (date_trunc('month'::text, (o.order_date)::timestamp with time zone)), p.name, c.name
+               Buffers: shared hit=30
+               ->  Sort  (cost=322.60..329.06 rows=2586 width=92) (actual time=3.444..3.465 rows=406 loops=1)
+                     Sort Key: (date_trunc('month'::text, (o.order_date)::timestamp with time zone)), p.name, c.name
+                     Sort Method: quicksort  Memory: 292kB
+                     Buffers: shared hit=30
+                     ->  Hash Join  (cost=99.78..176.02 rows=2586 width=92) (actual time=0.318..2.186 rows=2586 loops=1)
+                           Hash Cond: (p.category_id = c.category_id)
+                           Buffers: shared hit=27
+                           ->  Hash Join  (cost=61.20..117.70 rows=2586 width=60) (actual time=0.279..1.361 rows=2586 loops=1)
+                                 Hash Cond: (oi.product_id = p.product_id)
+                                 Buffers: shared hit=26
+                                 ->  Hash Join  (cost=30.50..80.18 rows=2586 width=28) (actual time=0.257..0.928 rows=2586 loops=1)
+                                       Hash Cond: (oi.order_id = o.order_id)
+                                       Buffers: shared hit=25
+                                       ->  Seq Scan on order_items oi  (cost=0.00..42.86 rows=2586 width=28) (actual time=0.004..0.189 rows=2586 loops=1)
+                                             Buffers: shared hit=17
+                                       ->  Hash  (cost=18.00..18.00 rows=1000 width=8) (actual time=0.240..0.241 rows=1000 loops=1)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 48kB
+                                             Buffers: shared hit=8
+                                             ->  Seq Scan on orders o  (cost=0.00..18.00 rows=1000 width=8) (actual time=0.004..0.103 rows=1000 loops=1)
+                                                   Buffers: shared hit=8
+                                 ->  Hash  (cost=19.20..19.20 rows=920 width=40) (actual time=0.008..0.009 rows=10 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on products p  (cost=0.00..19.20 rows=920 width=40) (actual time=0.003..0.004 rows=10 loops=1)
+                                             Buffers: shared hit=1
+                           ->  Hash  (cost=22.70..22.70 rows=1270 width=36) (actual time=0.014..0.015 rows=5 loops=1)
+                                 Buckets: 2048  Batches: 1  Memory Usage: 17kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on categories c  (cost=0.00..22.70 rows=1270 width=36) (actual time=0.008..0.008 rows=5 loops=1)
+                                       Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=303
+ Planning Time: 0.976 ms
+ Execution Time: 4.104 ms
+(44 rows)
+
+
+=== materialized view ===
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.47..5.09 rows=20 width=104) (actual time=0.169..0.173 rows=20 loops=1)
+   Buffers: shared hit=23 read=2
+   ->  Incremental Sort  (cost=0.47..32.61 rows=139 width=104) (actual time=0.168..0.170 rows=20 loops=1)
+         Sort Key: month, total_revenue DESC
+         Presorted Key: month
+         Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+         Buffers: shared hit=23 read=2
+         ->  Index Scan using idx_mv_monthly_sales on mv_monthly_sales  (cost=0.27..26.36 rows=139 width=104) (actual time=0.048..0.057 rows=21 loops=1)
+               Buffers: shared hit=13 read=2
+ Planning:
+   Buffers: shared hit=92 read=1
+ Planning Time: 0.445 ms
+ Execution Time: 0.200 ms
+(13 rows)
+
+
