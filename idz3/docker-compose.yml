@@ -1,0 +1,92 @@
+services:
+  keeper1:
+    image: clickhouse/clickhouse-keeper:24.8
+    container_name: idz3-keeper1
+    hostname: keeper1
+    volumes:
+      - ./config/keeper/keeper1.xml:/etc/clickhouse-keeper/keeper_config.xml
+    ports:
+      - "9181:9181"
+
+  keeper2:
+    image: clickhouse/clickhouse-keeper:24.8
+    container_name: idz3-keeper2
+    hostname: keeper2
+    volumes:
+      - ./config/keeper/keeper2.xml:/etc/clickhouse-keeper/keeper_config.xml
+    ports:
+      - "9182:9181"
+
+  keeper3:
+    image: clickhouse/clickhouse-keeper:24.8
+    container_name: idz3-keeper3
+    hostname: keeper3
+    volumes:
+      - ./config/keeper/keeper3.xml:/etc/clickhouse-keeper/keeper_config.xml
+    ports:
+      - "9183:9181"
+
+  ch1:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: idz3-ch1
+    hostname: ch1
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+    volumes:
+      - ./config/clickhouse/listen.xml:/etc/clickhouse-server/config.d/listen.xml
+      - ./config/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml
+      - ./config/clickhouse/node1_macros.xml:/etc/clickhouse-server/config.d/macros.xml
+      - ./config/clickhouse/default-user.xml:/etc/clickhouse-server/users.d/default-user.xml
+      - ch1_data:/var/lib/clickhouse
+    ports:
+      - "8131:8123"
+    depends_on:
+      - keeper1
+      - keeper2
+      - keeper3
+
+  ch2:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: idz3-ch2
+    hostname: ch2
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+    volumes:
+      - ./config/clickhouse/listen.xml:/etc/clickhouse-server/config.d/listen.xml
+      - ./config/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml
+      - ./config/clickhouse/node2_macros.xml:/etc/clickhouse-server/config.d/macros.xml
+      - ./config/clickhouse/default-user.xml:/etc/clickhouse-server/users.d/default-user.xml
+      - ch2_data:/var/lib/clickhouse
+    ports:
+      - "8132:8123"
+    depends_on:
+      - keeper1
+      - keeper2
+      - keeper3
+
+  ch3:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: idz3-ch3
+    hostname: ch3
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+    volumes:
+      - ./config/clickhouse/listen.xml:/etc/clickhouse-server/config.d/listen.xml
+      - ./config/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml
+      - ./config/clickhouse/node3_macros.xml:/etc/clickhouse-server/config.d/macros.xml
+      - ./config/clickhouse/default-user.xml:/etc/clickhouse-server/users.d/default-user.xml
+      - ch3_data:/var/lib/clickhouse
+    ports:
+      - "8133:8123"
+    depends_on:
+      - keeper1
+      - keeper2
+      - keeper3
+
+volumes:
+  ch1_data:
+  ch2_data:
+  ch3_data:
