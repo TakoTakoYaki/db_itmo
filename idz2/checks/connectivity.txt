@@ -1,0 +1,11 @@
+default:
+Row 1:
+──────
+currentUser(): default
+version():     24.8.14.39
+
+analyst:
+Row 1:
+──────
+currentUser(): analyst
+

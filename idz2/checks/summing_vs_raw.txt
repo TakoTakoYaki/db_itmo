@@ -1,0 +1,7 @@
+raw query: 0.009 s
+summed table: 0.009 s
+
+--- raw ---
+
+--- monthly_sales ---
+

@@ -1,0 +1,10 @@
+parts before optimize:
+
+rows older than 90 days before: 1
+parts after optimize:
+   ┌─partition─┬─rows─┬─bytes_on_disk─┐
+1. │ 202602    │    0 │           725 │
+   └───────────┴──────┴───────────────┘
+
+rows older than 90 days after: 0
+

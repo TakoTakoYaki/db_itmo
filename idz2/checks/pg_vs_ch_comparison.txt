@@ -1,0 +1,8 @@
+Запрос / операция | PostgreSQL (idz1) | ClickHouse (flat) | вывод
+Вставка 1 строки | ~2-5 ms транзакция | batch insert | PG точечно, CH пачками
+Топ-10 товаров (1M строк) | ~7-15 ms с JOIN/GROUP BY | 18.9 ms без JOIN | CH быстрее на агрегате
+JOIN 4 таблиц | нужен, ~0.1 ms на 1 заказ | не нужен | денормализация убрала JOIN
+Обновление статуса | UPDATE ~0.1 ms | мутации, не OLTP | PG для статусов
+Размер на диске (1M строк) | десятки MB в 3NF | см. compression_stats.txt | CH сжимает колонки
+Поиск по подстроке email | ILIKE seq scan | LIKE по flat | оба без индекса на substring
+
