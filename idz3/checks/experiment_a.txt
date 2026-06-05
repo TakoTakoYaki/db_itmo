@@ -1,0 +1,6 @@
+=== experiment A: stop ch3 ===
+counts with ch3 down: ch1=250001, ch2=250001, ch3=ERROR: Error response from daemon: container cd4d4476ac22b59d2d563dd011d8bf68d7363238ae5d44882d480a6e93a84d78 is not running
+replication_queue on ch2 while ch3 is down:
+(empty on ch2 - part already fetched)
+ch3 queue_size after restart: 0
+final counts: ch1=250001, ch2=250001, ch3=250001

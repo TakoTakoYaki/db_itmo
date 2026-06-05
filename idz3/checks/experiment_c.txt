@@ -1,0 +1,4 @@
+=== experiment C: replica catch-up ===
+insert while ch2 down, ch1 count=250003
+after ch2 up: ch1=250003, ch2=250003, ch3=250003
+conflict resolution: all replicas same count, order from keeper log

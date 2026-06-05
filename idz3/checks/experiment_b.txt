@@ -1,0 +1,9 @@
+=== experiment B: keeper quorum ===
+insert with 2/3 keepers alive: OK
+
+insert without quorum:
+ERROR: Received exception from server (version 24.8.14):
+Code: 242. DB::Exception: Received from localhost:9000. DB::Exception: Table is in readonly mode: replica_path=/clickhouse/tables/01/events/replicas/ch1. (TABLE_IS_READ_ONLY)
+(query: INSERT INTO events_db.events SELECT now(), 'keeper_fail', 3, 'no quorum')
+
+select without quorum still works, count=250002

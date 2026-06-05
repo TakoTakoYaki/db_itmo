@@ -1,0 +1,1953 @@
+снимок на ch3 сразу после restart (эксперимент A, шаг 4), queue_size=83
+
+SELECT * FROM system.replication_queue WHERE table='events' FORMAT Vertical:
+
+Row 1:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               0
+node_name:              queue-0000000024
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_11_7
+parts_to_merge:         ['202606_0_10_6','202606_11_11_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          30
+postpone_reason:        Not executing log entry queue-0000000024 for part 202606_0_11_7 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 2:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               1
+node_name:              queue-0000000025
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_12_16_1
+parts_to_merge:         ['202606_12_12_0','202606_13_13_0','202606_14_14_0','202606_15_15_0','202606_16_16_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          30
+postpone_reason:        Not executing log entry queue-0000000025 for part 202606_12_16_1 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 3:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               2
+node_name:              queue-0000000035
+type:                   GET_PART
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_23_23_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000035 for part 202606_23_23_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 4:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               3
+node_name:              queue-0000000037
+type:                   GET_PART
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_24_24_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000037 for part 202606_24_24_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 5:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               4
+node_name:              queue-0000000039
+type:                   GET_PART
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_25_25_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000039 for part 202606_25_25_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 6:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               5
+node_name:              queue-0000000040
+type:                   GET_PART
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_26_26_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000040 for part 202606_26_26_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 7:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               6
+node_name:              queue-0000000042
+type:                   GET_PART
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_27_27_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000042 for part 202606_27_27_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 8:
+──────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               7
+node_name:              queue-0000000046
+type:                   GET_PART
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_29_29_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000046 for part 202606_29_29_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 9:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               8
+node_name:              queue-0000000047
+type:                   GET_PART
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_30_30_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000047 for part 202606_30_30_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 10:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               9
+node_name:              queue-0000000048
+type:                   GET_PART
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_31_31_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000048 for part 202606_31_31_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 11:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               10
+node_name:              queue-0000000050
+type:                   GET_PART
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_32_32_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000050 for part 202606_32_32_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 12:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               11
+node_name:              queue-0000000052
+type:                   GET_PART
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_33_33_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000052 for part 202606_33_33_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 13:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               12
+node_name:              queue-0000000061
+type:                   GET_PART
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_39_39_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000061 for part 202606_39_39_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 14:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               13
+node_name:              queue-0000000063
+type:                   GET_PART
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_40_40_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000063 for part 202606_40_40_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 15:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               14
+node_name:              queue-0000000065
+type:                   GET_PART
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_41_41_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000065 for part 202606_41_41_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 16:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               15
+node_name:              queue-0000000067
+type:                   GET_PART
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_42_42_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000067 for part 202606_42_42_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 17:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               16
+node_name:              queue-0000000068
+type:                   GET_PART
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_43_43_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000068 for part 202606_43_43_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 18:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               17
+node_name:              queue-0000000069
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_38_22
+parts_to_merge:         ['202606_0_37_21','202606_38_38_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000069 for part 202606_0_38_22 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 19:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               18
+node_name:              queue-0000000070
+type:                   GET_PART
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_44_44_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000070 for part 202606_44_44_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 20:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               19
+node_name:              queue-0000000071
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_39_23
+parts_to_merge:         ['202606_0_38_22','202606_39_39_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000071 for part 202606_0_39_23 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 21:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               20
+node_name:              queue-0000000072
+type:                   GET_PART
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_45_45_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000072 for part 202606_45_45_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 22:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               21
+node_name:              queue-0000000074
+type:                   GET_PART
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_46_46_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000074 for part 202606_46_46_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 23:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               22
+node_name:              queue-0000000075
+type:                   GET_PART
+create_time:            2026-06-07 21:07:24
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_47_47_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000075 for part 202606_47_47_0 because it is not disjoint with part 202606_47_51_1 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 24:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               23
+node_name:              queue-0000000076
+type:                   GET_PART
+create_time:            2026-06-07 21:07:25
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_48_48_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000076 for part 202606_48_48_0 because it is not disjoint with part 202606_47_51_1 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 25:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               24
+node_name:              queue-0000000077
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:25
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_44_24
+parts_to_merge:         ['202606_0_39_23','202606_40_44_1']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000077 for part 202606_0_44_24 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 26:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               25
+node_name:              queue-0000000078
+type:                   GET_PART
+create_time:            2026-06-07 21:07:25
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_49_49_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000078 for part 202606_49_49_0 because it is not disjoint with part 202606_47_51_1 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 27:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               26
+node_name:              queue-0000000079
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:25
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_45_25
+parts_to_merge:         ['202606_0_44_24','202606_45_45_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000079 for part 202606_0_45_25 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 28:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               27
+node_name:              queue-0000000080
+type:                   GET_PART
+create_time:            2026-06-07 21:07:25
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_50_50_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000080 for part 202606_50_50_0 because it is not disjoint with part 202606_47_51_1 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 29:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               28
+node_name:              queue-0000000081
+type:                   GET_PART
+create_time:            2026-06-07 21:07:25
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_51_51_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000081 for part 202606_51_51_0 because it is not disjoint with part 202606_47_51_1 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 30:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               29
+node_name:              queue-0000000082
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:25
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_46_26
+parts_to_merge:         ['202606_0_45_25','202606_46_46_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          15
+postpone_reason:        Not executing log entry queue-0000000082 of type MERGE_PARTS for part 202606_0_46_26 (actual part 202606_0_46_26)because another log entry queue-0000000073 of type MERGE_PARTS for the same part (202606_40_44_1) is being processed.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 31:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               30
+node_name:              queue-0000000001
+type:                   GET_PART
+create_time:            2026-06-07 21:07:16
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_1_1_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000001 for part 202606_1_1_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 32:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               31
+node_name:              queue-0000000003
+type:                   GET_PART
+create_time:            2026-06-07 21:07:16
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_3_3_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000003 for part 202606_3_3_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 33:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               32
+node_name:              queue-0000000004
+type:                   GET_PART
+create_time:            2026-06-07 21:07:16
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_4_4_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000004 for part 202606_4_4_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 34:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               33
+node_name:              queue-0000000005
+type:                   GET_PART
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_5_5_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000005 for part 202606_5_5_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 35:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               34
+node_name:              queue-0000000007
+type:                   GET_PART
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_6_6_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          12
+postpone_reason:        Not executing log entry queue-0000000007 for part 202606_6_6_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 36:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               35
+node_name:              queue-0000000009
+type:                   GET_PART
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_7_7_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000009 for part 202606_7_7_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 37:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               36
+node_name:              queue-0000000010
+type:                   GET_PART
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_8_8_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000010 for part 202606_8_8_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 38:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               37
+node_name:              queue-0000000014
+type:                   GET_PART
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_10_10_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000014 for part 202606_10_10_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 39:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               38
+node_name:              queue-0000000015
+type:                   GET_PART
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_11_11_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000015 for part 202606_11_11_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 40:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               39
+node_name:              queue-0000000016
+type:                   GET_PART
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_12_12_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          11
+postpone_reason:        Not executing log entry queue-0000000016 for part 202606_12_12_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 41:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               40
+node_name:              queue-0000000018
+type:                   GET_PART
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_13_13_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000018 for part 202606_13_13_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 42:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               41
+node_name:              queue-0000000020
+type:                   GET_PART
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_14_14_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          12
+postpone_reason:        Not executing log entry queue-0000000020 for part 202606_14_14_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 43:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               42
+node_name:              queue-0000000022
+type:                   GET_PART
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_15_15_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          10
+postpone_reason:        Not executing log entry queue-0000000022 for part 202606_15_15_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 44:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               43
+node_name:              queue-0000000023
+type:                   GET_PART
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_16_16_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000023 for part 202606_16_16_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 45:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               44
+node_name:              queue-0000000044
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_23_27_1
+parts_to_merge:         ['202606_23_23_0','202606_24_24_0','202606_25_25_0','202606_26_26_0','202606_27_27_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          10
+postpone_reason:        Not executing log entry queue-0000000044 for part 202606_23_27_1 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 46:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               45
+node_name:              queue-0000000054
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_29_33_1
+parts_to_merge:         ['202606_29_29_0','202606_30_30_0','202606_31_31_0','202606_32_32_0','202606_33_33_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          10
+postpone_reason:        Not executing log entry queue-0000000054 for part 202606_29_33_1 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 47:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               46
+node_name:              queue-0000000008
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_2_2
+parts_to_merge:         ['202606_0_1_1','202606_2_2_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          28
+postpone_reason:        Not executing log entry queue-0000000008 for part 202606_0_2_2 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 48:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               47
+node_name:              queue-0000000006
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_1_1
+parts_to_merge:         ['202606_0_0_0','202606_1_1_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          29
+postpone_reason:        Not executing log entry queue-0000000006 for part 202606_0_1_1 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 49:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               48
+node_name:              queue-0000000002
+type:                   GET_PART
+create_time:            2026-06-07 21:07:16
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_2_2_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000002 for part 202606_2_2_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 50:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               49
+node_name:              queue-0000000026
+type:                   GET_PART
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_17_17_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          12
+postpone_reason:        Not executing log entry queue-0000000026 for part 202606_17_17_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 51:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               50
+node_name:              queue-0000000019
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_9_5
+parts_to_merge:         ['202606_0_8_4','202606_9_9_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000019 for part 202606_0_9_5 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 52:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               51
+node_name:              queue-0000000017
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_8_4
+parts_to_merge:         ['202606_0_3_3','202606_4_8_1']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          23
+postpone_reason:        Not executing log entry queue-0000000017 for part 202606_0_8_4 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 53:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               52
+node_name:              queue-0000000013
+type:                   GET_PART
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_9_9_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000013 for part 202606_9_9_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 54:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               53
+node_name:              queue-0000000021
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:18
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_10_6
+parts_to_merge:         ['202606_0_9_5','202606_10_10_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          21
+postpone_reason:        Not executing log entry queue-0000000021 for part 202606_0_10_6 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 55:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               54
+node_name:              queue-0000000011
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_3_3
+parts_to_merge:         ['202606_0_2_2','202606_3_3_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          17
+postpone_reason:        Not executing log entry queue-0000000011 for part 202606_0_3_3 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 56:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               55
+node_name:              queue-0000000031
+type:                   GET_PART
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_21_21_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          13
+postpone_reason:        Not executing log entry queue-0000000031 for part 202606_21_21_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 57:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               56
+node_name:              queue-0000000055
+type:                   GET_PART
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_35_35_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          10
+postpone_reason:        Not executing log entry queue-0000000055 for part 202606_35_35_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 58:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               57
+node_name:              queue-0000000057
+type:                   GET_PART
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_37_37_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          8
+postpone_reason:        Not executing log entry queue-0000000057 for part 202606_37_37_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 59:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               58
+node_name:              queue-0000000059
+type:                   GET_PART
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_38_38_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          7
+postpone_reason:        Not executing log entry queue-0000000059 for part 202606_38_38_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 60:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               59
+node_name:              queue-0000000051
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_28_16
+parts_to_merge:         ['202606_0_27_15','202606_28_28_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000051 for part 202606_0_28_16 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 61:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               60
+node_name:              queue-0000000043
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_22_14
+parts_to_merge:         ['202606_0_21_13','202606_22_22_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000043 for part 202606_0_22_14 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 62:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               61
+node_name:              queue-0000000049
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_27_15
+parts_to_merge:         ['202606_0_22_14','202606_23_27_1']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          22
+postpone_reason:        Not executing log entry queue-0000000049 for part 202606_0_27_15 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 63:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               62
+node_name:              queue-0000000045
+type:                   GET_PART
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_28_28_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          9
+postpone_reason:        Not executing log entry queue-0000000045 for part 202606_28_28_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 64:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               63
+node_name:              queue-0000000038
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_20_12
+parts_to_merge:         ['202606_0_19_11','202606_20_20_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000038 for part 202606_0_20_12 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 65:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               64
+node_name:              queue-0000000036
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_19_11
+parts_to_merge:         ['202606_0_18_10','202606_19_19_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000036 for part 202606_0_19_11 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 66:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               65
+node_name:              queue-0000000029
+type:                   GET_PART
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_20_20_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          10
+postpone_reason:        Not executing log entry queue-0000000029 for part 202606_20_20_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 67:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               66
+node_name:              queue-0000000064
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_36_20
+parts_to_merge:         ['202606_0_35_19','202606_36_36_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000064 for part 202606_0_36_20 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 68:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               67
+node_name:              queue-0000000060
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_34_18
+parts_to_merge:         ['202606_0_33_17','202606_34_34_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000060 for part 202606_0_34_18 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 69:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               68
+node_name:              queue-0000000030
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_16_8
+parts_to_merge:         ['202606_0_11_7','202606_12_16_1']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          26
+postpone_reason:        Not executing log entry queue-0000000030 for part 202606_0_16_8 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 70:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               69
+node_name:              queue-0000000034
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_18_10
+parts_to_merge:         ['202606_0_17_9','202606_18_18_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000034 for part 202606_0_18_10 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 71:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               70
+node_name:              queue-0000000028
+type:                   GET_PART
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_19_19_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          9
+postpone_reason:        Not executing log entry queue-0000000028 for part 202606_19_19_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 72:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               71
+node_name:              queue-0000000041
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:21
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_21_13
+parts_to_merge:         ['202606_0_20_12','202606_21_21_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          24
+postpone_reason:        Not executing log entry queue-0000000041 for part 202606_0_21_13 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 73:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               72
+node_name:              queue-0000000033
+type:                   GET_PART
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_22_22_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          10
+postpone_reason:        Not executing log entry queue-0000000033 for part 202606_22_22_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 74:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               73
+node_name:              queue-0000000058
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_33_17
+parts_to_merge:         ['202606_0_28_16','202606_29_33_1']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          17
+postpone_reason:        Not executing log entry queue-0000000058 for part 202606_0_33_17 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 75:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               74
+node_name:              queue-0000000053
+type:                   GET_PART
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_34_34_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          9
+postpone_reason:        Not executing log entry queue-0000000053 for part 202606_34_34_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 76:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               75
+node_name:              queue-0000000012
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:17
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_4_8_1
+parts_to_merge:         ['202606_4_4_0','202606_5_5_0','202606_6_6_0','202606_7_7_0','202606_8_8_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          38
+postpone_reason:        Not executing log entry queue-0000000012 for part 202606_4_8_1 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 77:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               76
+node_name:              queue-0000000032
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:20
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_17_9
+parts_to_merge:         ['202606_0_16_8','202606_17_17_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          25
+postpone_reason:        Not executing log entry queue-0000000032 for part 202606_0_17_9 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 78:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               77
+node_name:              queue-0000000027
+type:                   GET_PART
+create_time:            2026-06-07 21:07:19
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_18_18_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          9
+postpone_reason:        Not executing log entry queue-0000000027 for part 202606_18_18_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             
+
+Row 79:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               78
+node_name:              queue-0000000066
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_0_37_21
+parts_to_merge:         ['202606_0_36_20','202606_37_37_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000066 for part 202606_0_37_21 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 80:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               79
+node_name:              queue-0000000062
+type:                   MERGE_PARTS
+create_time:            2026-06-07 21:07:23
+required_quorum:        0
+source_replica:         ch2
+new_part_name:          202606_0_35_19
+parts_to_merge:         ['202606_0_34_18','202606_35_35_0']
+is_detach:              0
+is_currently_executing: 0
+num_tries:              0
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      1970-01-01 00:00:00
+num_postponed:          16
+postpone_reason:        Not executing log entry queue-0000000062 for part 202606_0_35_19 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:             Regular
+
+Row 81:
+───────
+database:               events_db
+table:                  events
+replica_name:           ch3
+position:               80
+node_name:              queue-0000000056
+type:                   GET_PART
+create_time:            2026-06-07 21:07:22
+required_quorum:        0
+source_replica:         ch1
+new_part_name:          202606_36_36_0
+parts_to_merge:         []
+is_detach:              0
+is_currently_executing: 0
+num_tries:              1
+last_exception:         
+last_exception_time:    1970-01-01 00:00:00
+last_attempt_time:      2026-06-07 21:07:29
+num_postponed:          4
+postpone_reason:        Not executing log entry queue-0000000056 for part 202606_36_36_0 because it is not disjoint with part 202606_0_46_26 that is currently executing.
+last_postpone_time:     2026-06-07 21:07:29
+merge_type:
+
+поля:
+- type - что делать (GET_PART, MERGE_PARTS)
+- source_replica - с какой реплики тянуть кусок
+- num_tries - сколько раз уже пробовали
+- last_exception - если залипло, тут будет ошибка
