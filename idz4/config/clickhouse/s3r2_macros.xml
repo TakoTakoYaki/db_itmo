@@ -1,0 +1,7 @@
+<clickhouse>
+    <macros>
+        <cluster>cluster_2x2</cluster>
+        <shard>03</shard>
+        <replica>ch-s3-r2</replica>
+    </macros>
+</clickhouse>
