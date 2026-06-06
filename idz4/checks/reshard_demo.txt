@@ -1,0 +1,37 @@
+before add shard 3
+--- idz4-ch-s1-r1 ---
+   ┌─host─────┬────rows─┐
+1. │ ch-s1-r1 │ 1002340 │
+   └──────────┴─────────┘
+
+   ┌─hostName()─┬─uniq(user_id)─┬─count()─┐
+1. │ ch-s1-r1   │         50116 │ 1002340 │
+   └────────────┴───────────────┴─────────┘
+
+--- idz4-ch-s2-r1 ---
+   ┌─host─────┬───rows─┐
+1. │ ch-s2-r1 │ 997660 │
+   └──────────┴────────┘
+
+   ┌─hostName()─┬─uniq(user_id)─┬─count()─┐
+1. │ ch-s2-r1   │         49883 │  997660 │
+   └────────────┴───────────────┴─────────┘
+
+
+after shard 3 in config + 200k new rows:
+--- idz4-ch-s1-r1 ---
+   ┌─hostName()─┬─count()─┐
+1. │ ch-s1-r1   │ 1069295 │
+   └────────────┴─────────┘
+
+--- idz4-ch-s2-r1 ---
+   ┌─hostName()─┬─count()─┐
+1. │ ch-s2-r1   │ 1064150 │
+   └────────────┴─────────┘
+
+--- idz4-ch-s3-r1 ---
+   ┌─hostName()─┬─count()─┐
+1. │ ch-s3-r1   │   66555 │
+   └────────────┴─────────┘
+
+old rows stay on shards 1-2, rebalance = INSERT SELECT between nodes or clickhouse copier
