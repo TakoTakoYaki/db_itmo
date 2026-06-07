@@ -1,0 +1,39 @@
+=== proximity ===
+query:
+SELECT id, title, WEIGHT() AS w FROM products WHERE MATCH('"portable speaker"~3') LIMIT 10
+
+time_ms: 6.08
+
+result:
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"w":{"type":"long long"}}],
+"data":[
+{"id":76503,"title":"Portable Speaker Mini #76503","w":4521},
+{"id":88514,"title":"Portable Speaker Mini #88514","w":4521},
+{"id":78019,"title":"Portable Speaker Mini #78019","w":4521},
+{"id":69030,"title":"Portable Speaker Mini #69030","w":4521},
+{"id":88545,"title":"Portable Speaker Mini #88545","w":4521},
+{"id":67549,"title":"Portable Speaker Mini #67549","w":4521},
+{"id":79550,"title":"Portable Speaker Mini #79550","w":4521},
+{"id":85568,"title":"Portable Speaker Mini #85568","w":4521},
+{"id":88587,"title":"Portable Speaker Mini #88587","w":4521},
+{"id":84105,"title":"Portable Speaker Mini #84105","w":4521}
+],
+"total":10,
+"error":"",
+"warning":""
+}]
+
+meta:
+[{
+"columns":[{"Variable_name":{"type":"string"}},{"Value":{"type":"string"}}],
+"data":[
+{"Variable_name":"total","Value":"0"},
+{"Variable_name":"total_found","Value":"0"},
+{"Variable_name":"total_relation","Value":"eq"},
+{"Variable_name":"time","Value":"0.000"}
+],
+"total":4,
+"error":"",
+"warning":""
+}]

@@ -1,0 +1,39 @@
+=== json ===
+query:
+SELECT id, title, tags FROM products WHERE MATCH('phone') AND tags.color = 'black' LIMIT 10
+
+time_ms: 4.85
+
+result:
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"tags":{"type":"string"}}],
+"data":[
+{"id":64528,"title":"Phone Shell Armor #64528","tags":"{\"color\":\"black\",\"warranty\":\"1y\"}"},
+{"id":70659,"title":"Smart Phone X #70659","tags":"{\"color\":\"black\",\"warranty\":\"2y\"}"},
+{"id":58679,"title":"Phone Shell Armor #58679","tags":"{\"color\":\"black\",\"warranty\":\"2y\"}"},
+{"id":99681,"title":"Phone Shell Armor #99681","tags":"{\"color\":\"black\",\"warranty\":\"2y\"}"},
+{"id":99688,"title":"Smart Phone X #99688","tags":"{\"color\":\"black\",\"warranty\":\"1y\"}"},
+{"id":82759,"title":"Phone Shell Armor #82759","tags":"{\"color\":\"black\",\"warranty\":\"2y\"}"},
+{"id":75280,"title":"Phone Shell Armor #75280","tags":"{\"color\":\"black\",\"warranty\":\"2y\"}"},
+{"id":58796,"title":"Smart Phone X #58796","tags":"{\"color\":\"black\",\"warranty\":\"1y\"}"},
+{"id":75310,"title":"Phone Shell Armor #75310","tags":"{\"color\":\"black\",\"warranty\":\"1y\"}"},
+{"id":64821,"title":"Phone Shell Armor #64821","tags":"{\"color\":\"black\",\"warranty\":\"2y\"}"}
+],
+"total":10,
+"error":"",
+"warning":""
+}]
+
+meta:
+[{
+"columns":[{"Variable_name":{"type":"string"}},{"Value":{"type":"string"}}],
+"data":[
+{"Variable_name":"total","Value":"0"},
+{"Variable_name":"total_found","Value":"0"},
+{"Variable_name":"total_relation","Value":"eq"},
+{"Variable_name":"time","Value":"0.000"}
+],
+"total":4,
+"error":"",
+"warning":""
+}]

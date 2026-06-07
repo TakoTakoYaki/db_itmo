@@ -1,0 +1,17 @@
+=== MySQL protocol (docker exec mysql -h0 -P9306) ===
++----------+------+
+| Index    | Type |
++----------+------+
+| products | rt   |
++----------+------+
+
+=== HTTP API (POST /sql query=SHOW TABLES) ===
+[{
+"columns":[{"Index":{"type":"string"}},{"Type":{"type":"string"}}],
+"data":[
+{"Index":"products","Type":"rt"}
+],
+"total":1,
+"error":"",
+"warning":""
+}]

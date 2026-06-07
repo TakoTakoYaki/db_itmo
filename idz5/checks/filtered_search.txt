@@ -1,0 +1,39 @@
+=== filtered ===
+query:
+SELECT id, title, price, rating FROM products WHERE MATCH('laptop') AND price BETWEEN 30000 AND 80000 AND rating >= 4.0 ORDER BY rating DESC LIMIT 10
+
+time_ms: 3.72
+
+result:
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"price":{"type":"float"}},{"rating":{"type":"float"}}],
+"data":[
+{"id":78182,"title":"Gaming Laptop 15 #78182","price":78753.578125,"rating":5.000000},
+{"id":78354,"title":"Portable Speaker Mini #78354","price":44830.781250,"rating":5.000000},
+{"id":87651,"title":"Gaming Laptop 15 #87651","price":52655.300781,"rating":5.000000},
+{"id":80510,"title":"Gaming Laptop 15 #80510","price":44938.761719,"rating":5.000000},
+{"id":83703,"title":"Gaming Laptop 15 #83703","price":69848.843750,"rating":5.000000},
+{"id":79320,"title":"Smart Phone X #79320","price":74510.257812,"rating":5.000000},
+{"id":48645,"title":"Gaming Laptop 15 #48645","price":66058.851562,"rating":5.000000},
+{"id":55671,"title":"Smart Phone X #55671","price":67593.492188,"rating":5.000000},
+{"id":45882,"title":"Noise Cancelling Studio Headset #45882","price":50087.558594,"rating":5.000000},
+{"id":92768,"title":"Phone Shell Armor #92768","price":60243.410156,"rating":5.000000}
+],
+"total":10,
+"error":"",
+"warning":""
+}]
+
+meta:
+[{
+"columns":[{"Variable_name":{"type":"string"}},{"Value":{"type":"string"}}],
+"data":[
+{"Variable_name":"total","Value":"0"},
+{"Variable_name":"total_found","Value":"0"},
+{"Variable_name":"total_relation","Value":"eq"},
+{"Variable_name":"time","Value":"0.000"}
+],
+"total":4,
+"error":"",
+"warning":""
+}]

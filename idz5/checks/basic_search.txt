@@ -1,0 +1,39 @@
+=== basic ===
+query:
+SELECT id, title, WEIGHT() AS w FROM products WHERE MATCH('wireless bluetooth headphones') ORDER BY w DESC LIMIT 10
+
+time_ms: 18.88
+
+result:
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"w":{"type":"long long"}}],
+"data":[
+{"id":91503,"title":"Wireless BT Headphones Pro #91503","w":5215},
+{"id":58503,"title":"Wireless BT Headphones Pro #58503","w":5215},
+{"id":64504,"title":"Wireless BT Headphones Pro #64504","w":5215},
+{"id":85504,"title":"Wireless BT Headphones Pro #85504","w":5215},
+{"id":72005,"title":"Wireless BT Headphones Pro #72005","w":5215},
+{"id":93505,"title":"Wireless BT Headphones Pro #93505","w":5215},
+{"id":72006,"title":"Wireless BT Headphones Pro #72006","w":5215},
+{"id":82506,"title":"Wireless BT Headphones Pro #82506","w":5215},
+{"id":84007,"title":"Wireless BT Headphones Pro #84007","w":5215},
+{"id":96008,"title":"Wireless BT Headphones Pro #96008","w":5215}
+],
+"total":10,
+"error":"",
+"warning":""
+}]
+
+meta:
+[{
+"columns":[{"Variable_name":{"type":"string"}},{"Value":{"type":"string"}}],
+"data":[
+{"Variable_name":"total","Value":"0"},
+{"Variable_name":"total_found","Value":"0"},
+{"Variable_name":"total_relation","Value":"eq"},
+{"Variable_name":"time","Value":"0.000"}
+],
+"total":4,
+"error":"",
+"warning":""
+}]
