@@ -1,0 +1,55 @@
+target id: 1
+
+--- before ---
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"price":{"type":"float"}},{"rating":{"type":"float"}}],
+"data":[
+{"id":1,"title":"replaced title","price":12345.000000,"rating":5.000000}
+],
+"total":1,
+"error":"",
+"warning":""
+}]
+
+UPDATE time_ms: 1.77
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"price":{"type":"float"}},{"rating":{"type":"float"}}],
+"data":[
+{"id":1,"title":"replaced title","price":49999.000000,"rating":4.900000}
+],
+"total":1,
+"error":"",
+"warning":""
+}]
+
+DELETE time_ms: 2.11
+[{
+"columns":[{"count(*)":{"type":"long long"}}],
+"data":[
+{"count(*)":0}
+],
+"total":1,
+"error":"",
+"warning":""
+}]
+search after delete:
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}}],
+"data":[
+
+],
+"total":0,
+"error":"",
+"warning":""
+}]
+
+REPLACE time_ms: 3.17
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"price":{"type":"float"}}],
+"data":[
+{"id":1,"title":"replaced title","price":12345.000000}
+],
+"total":1,
+"error":"",
+"warning":""
+}]

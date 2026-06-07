@@ -1,0 +1,117 @@
+=== group by category ===
+query:
+SELECT category, COUNT(*) AS cnt, AVG(price) AS avg_price FROM products WHERE MATCH('gaming') GROUP BY category ORDER BY cnt DESC
+
+time_ms: 13.18
+
+result:
+[{
+"columns":[{"category":{"type":"string"}},{"cnt":{"type":"long long"}},{"avg_price":{"type":"double"}}],
+"data":[
+{"category":"gaming","cnt":14444,"avg_price":60767.624921},
+{"category":"phones","cnt":14359,"avg_price":60486.135872},
+{"category":"electronics","cnt":14338,"avg_price":60756.915668},
+{"category":"audio","cnt":14329,"avg_price":60532.794153},
+{"category":"home","cnt":14196,"avg_price":60447.716293},
+{"category":"computers","cnt":14189,"avg_price":60619.281406},
+{"category":"sport","cnt":14144,"avg_price":60513.518485}
+],
+"total":7,
+"error":"",
+"warning":""
+}]
+
+meta:
+[{
+"columns":[{"Variable_name":{"type":"string"}},{"Value":{"type":"string"}}],
+"data":[
+{"Variable_name":"total","Value":"0"},
+{"Variable_name":"total_found","Value":"0"},
+{"Variable_name":"total_relation","Value":"eq"},
+{"Variable_name":"time","Value":"0.000"}
+],
+"total":4,
+"error":"",
+"warning":""
+}]
+
+=== facet category brand ===
+query:
+SELECT id, title, price FROM products WHERE MATCH('gaming') FACET category ORDER BY COUNT(*) DESC FACET brand ORDER BY COUNT(*) DESC
+
+time_ms: 19.35
+
+result:
+[{
+"columns":[{"id":{"type":"long long"}},{"title":{"type":"string"}},{"price":{"type":"float"}}],
+"data":[
+{"id":84001,"title":"Gaming Laptop 15 #84001","price":74617.906250},
+{"id":93501,"title":"Gaming Laptop 15 #93501","price":113035.359375},
+{"id":85501,"title":"Gaming Laptop 15 #85501","price":101195.781250},
+{"id":75002,"title":"Gaming Mouse Pro #75002","price":14703.429688},
+{"id":96002,"title":"Gaming Mouse Pro #96002","price":112503.750000},
+{"id":64502,"title":"Gaming Laptop 15 #64502","price":49739.878906},
+{"id":79502,"title":"Gaming Mouse Pro #79502","price":7465.109863},
+{"id":90002,"title":"Gaming Mouse Pro #90002","price":57329.929688},
+{"id":85503,"title":"Gaming Laptop 15 #85503","price":47420.078125},
+{"id":78003,"title":"Gaming Laptop 15 #78003","price":20479.609375},
+{"id":90003,"title":"Gaming Mouse Pro #90003","price":45824.871094},
+{"id":72003,"title":"Gaming Laptop 15 #72003","price":21639.310547},
+{"id":98504,"title":"Gaming Laptop 15 #98504","price":63307.488281},
+{"id":90004,"title":"Gaming Laptop 15 #90004","price":36056.000000},
+{"id":58506,"title":"Gaming Mouse Pro #58506","price":4310.850098},
+{"id":67507,"title":"Gaming Laptop 15 #67507","price":91243.390625},
+{"id":66007,"title":"Gaming Mouse Pro #66007","price":75822.687500},
+{"id":76507,"title":"Gaming Laptop 15 #76507","price":33235.339844},
+{"id":90007,"title":"Gaming Mouse Pro #90007","price":80798.742188},
+{"id":72007,"title":"Gaming Laptop 15 #72007","price":8194.820312}
+],
+"total":20,
+"error":"",
+"warning":""
+},
+{
+"columns":[{"category":{"type":"string"}},{"count(*)":{"type":"long long"}}],
+"data":[
+{"category":"gaming","count(*)":14444},
+{"category":"phones","count(*)":14359},
+{"category":"electronics","count(*)":14338},
+{"category":"audio","count(*)":14329},
+{"category":"home","count(*)":14196},
+{"category":"computers","count(*)":14189},
+{"category":"sport","count(*)":14144}
+],
+"total":7,
+"error":"",
+"warning":""
+},
+{
+"columns":[{"brand":{"type":"string"}},{"count(*)":{"type":"long long"}}],
+"data":[
+{"brand":"Apple","count(*)":12625},
+{"brand":"Samsung","count(*)":12539},
+{"brand":"Logitech","count(*)":12538},
+{"brand":"JBL","count(*)":12523},
+{"brand":"DemoBrand","count(*)":12463},
+{"brand":"Xiaomi","count(*)":12448},
+{"brand":"ASUS","count(*)":12440},
+{"brand":"Sony","count(*)":12423}
+],
+"total":8,
+"error":"",
+"warning":""
+}]
+
+meta:
+[{
+"columns":[{"Variable_name":{"type":"string"}},{"Value":{"type":"string"}}],
+"data":[
+{"Variable_name":"total","Value":"0"},
+{"Variable_name":"total_found","Value":"0"},
+{"Variable_name":"total_relation","Value":"eq"},
+{"Variable_name":"time","Value":"0.000"}
+],
+"total":4,
+"error":"",
+"warning":""
+}]
